@@ -41,7 +41,7 @@ export default function CustomerDetailPage() {
     if (!customer) {
         return (
             <main className="p-6 space-y-4">
-                <Link href="/viewCustomers" className="underline">← Back to customers</Link>
+                <Link href="/customers" className="underline">← Back to customers</Link>
                 <p className="text-red-600">Customer not found.</p>
             </main>
         );
@@ -51,7 +51,7 @@ export default function CustomerDetailPage() {
         <main className="p-6 space-y-6">
             <div className="flex items-center justify-between">
                 <h1 className="text-2xl font-bold">Customer Details</h1>
-                <Link href="/viewCustomers" className="btn">← Back</Link>
+                <Link href="/customers" className="btn">← Back</Link>
             </div>
 
             {/* Personal Details */}

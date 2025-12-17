@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { FaHome, FaUsers, FaPlusCircle, FaDatabase } from "react-icons/fa";
-
+import { FaHome, FaPlusCircle, FaDatabase } from "react-icons/fa";
+import { GrList } from "react-icons/gr";
 type NavItem = {
     href: string;
     label: string;
@@ -12,8 +12,8 @@ type NavItem = {
 
 const navItems: NavItem[] = [
     { href: "/", label: "All Customers", icon: FaHome },
-    { href: "/customers", label: "Add Customer", icon: FaPlusCircle },
-    { href: "/customersView", label: "Customers view", icon: FaUsers },
+    { href: "/customersAdd", label: "Add Customer", icon: FaPlusCircle },
+    // { href: "/customers", label: "Customers view", icon: FaUsers },
     { href: "/backup", label: "Backup", icon: FaDatabase },
     // More links:
     // { href: "/reports", label: "Reports", icon: FaClipboardList },
@@ -24,9 +24,9 @@ export default function Sidebar() {
     const pathname = usePathname();
 
     return (
-        <aside className="h-screen sticky top-0 border-r bg-white">
-
-            <nav className="p-2 space-y-1">
+        <aside className="h-screen sticky top-0 border-r bg-white p-2">
+            <h3 className="mt-3 mb-5 font-black flex items-center gap-2 border-b pb-2 border-gray-400"><GrList /> Menu Items</h3>
+            <nav className="space-y-2">
                 {navItems.map(({ href, label, icon: Icon }) => {
                     const active =
                         pathname === href ||
